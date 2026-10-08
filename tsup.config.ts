@@ -1,0 +1,9 @@
+import { defineConfig } from 'tsup';
+export default defineConfig({
+  entry: ['src/main.ts'],
+  format: ['cjs'],
+  target: 'node22',
+  clean: true,
+  noExternal: [/@arcpanel\/sdk/, /undici/, /commander/, /yaml/, /jmespath/],
+  splitting: false,
+});

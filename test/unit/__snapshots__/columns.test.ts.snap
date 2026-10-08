@@ -1,0 +1,230 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`records the list operations deliberately using schema-derived columns 1`] = `
+[
+  {
+    "columns": [
+      "name",
+      "api",
+      "description",
+    ],
+    "operationId": "listAccessKeySets",
+  },
+  {
+    "columns": [
+      "name",
+      "slug",
+      "summary",
+      "category",
+      "version",
+      "admin_only",
+    ],
+    "operationId": "listDockerCatalog",
+  },
+  {
+    "columns": [
+      "id",
+      "title",
+      "body",
+      "acknowledged",
+      "created_at",
+    ],
+    "operationId": "listNotifications",
+  },
+  {
+    "columns": [
+      "month",
+      "package",
+      "ip_addresses",
+      "users",
+      "web_domains",
+      "web_ssl",
+    ],
+    "operationId": "listStats",
+  },
+  {
+    "columns": [
+      "ip",
+      "chain",
+      "created_at",
+    ],
+    "operationId": "listFirewallBans",
+  },
+  {
+    "columns": [
+      "name",
+      "source",
+      "ip_version",
+      "auto_update",
+      "suspended",
+      "created_at",
+    ],
+    "operationId": "listFirewallIpsets",
+  },
+  {
+    "columns": [
+      "id",
+      "title",
+      "type",
+    ],
+    "operationId": "listGraphs",
+  },
+  {
+    "columns": [
+      "name",
+    ],
+    "operationId": "listInterfaces",
+  },
+  {
+    "columns": [
+      "name",
+      "ip",
+      "netmask",
+      "interface",
+      "shared",
+      "owner",
+    ],
+    "operationId": "listIps",
+  },
+  {
+    "columns": [
+      "name",
+      "slug",
+      "summary",
+      "category",
+      "available",
+      "status",
+    ],
+    "operationId": "listSystemPackages",
+  },
+  {
+    "columns": [
+      "id",
+      "kind",
+      "status",
+      "exit_code",
+      "error",
+      "started_at",
+    ],
+    "operationId": "listSystemTasks",
+  },
+  {
+    "columns": [
+      "name",
+      "version",
+      "arch",
+      "description",
+      "up_to_date",
+      "built_at",
+    ],
+    "operationId": "listUpdates",
+  },
+  {
+    "columns": [
+      "id",
+      "comment",
+      "created_at",
+    ],
+    "operationId": "listAccessKeys",
+  },
+  {
+    "columns": [
+      "time",
+      "ip",
+      "success",
+      "user_agent",
+    ],
+    "operationId": "listUserAuthLogs",
+  },
+  {
+    "columns": [
+      "name",
+      "path",
+      "type",
+      "size",
+      "mode",
+      "owner",
+    ],
+    "operationId": "listFiles",
+  },
+  {
+    "columns": [
+      "time",
+      "level",
+      "category",
+      "message",
+    ],
+    "operationId": "listUserLogs",
+  },
+  {
+    "columns": [
+      "major",
+      "latest",
+      "lts",
+      "status",
+      "eol",
+      "cached",
+    ],
+    "operationId": "listNodeReleases",
+  },
+  {
+    "columns": [
+      "name",
+      "version",
+      "latest",
+      "outdated",
+      "bundled",
+    ],
+    "operationId": "listNodePackages",
+  },
+  {
+    "columns": [
+      "port",
+      "start",
+      "end",
+      "size",
+      "proto",
+      "owner",
+    ],
+    "operationId": "listPorts",
+  },
+  {
+    "columns": [
+      "id",
+      "short_id",
+      "created_at",
+      "hostname",
+    ],
+    "operationId": "listSnapshots",
+  },
+  {
+    "columns": [
+      "name",
+      "path",
+      "type",
+      "size",
+      "mode",
+      "owner",
+    ],
+    "operationId": "listSnapshotFiles",
+  },
+  {
+    "columns": [
+      "id",
+      "fingerprint",
+    ],
+    "operationId": "listSshKeys",
+  },
+  {
+    "columns": [
+      "month",
+      "package",
+      "ip_addresses",
+      "users",
+      "web_domains",
+      "web_ssl",
+    ],
+    "operationId": "listUserStats",
+  },
+]
+`;

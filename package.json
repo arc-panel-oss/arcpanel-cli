@@ -1,0 +1,63 @@
+{
+  "name": "@arcpanel/cli",
+  "version": "0.1.0",
+  "description": "The arc command line tool for ArcPanel REST API v2",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "arc": "bin/arc.js",
+    "arcpanel": "bin/arc.js"
+  },
+  "files": [
+    "bin",
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arc-panel-oss/arcpanel-cli.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "generate": "tsx scripts/generate-commands.ts",
+    "build": "tsup",
+    "build:binaries": "tsx scripts/build-binaries.ts",
+    "test": "npm run build && vitest run test/unit test/cli",
+    "test:unit": "vitest run test/unit",
+    "test:e2e": "vitest run test/e2e",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "changeset": "changeset",
+    "test:binary": "vitest run test/binary"
+  },
+  "dependencies": {
+    "@arcpanel/sdk": "~0.1.0",
+    "commander": "^14.0.0",
+    "jmespath": "^0.16.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "@stoplight/prism-cli": "5.14.2",
+    "@stoplight/prism-core": "^5.15.11",
+    "@stoplight/prism-http": "^5.15.11",
+    "@stoplight/prism-http-server": "^5.15.11",
+    "@types/jmespath": "^0.15.2",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.27.7",
+    "eslint": "^9.39.0",
+    "postject": "^1.0.0-alpha.6",
+    "prettier": "^3.6.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^4.0.0"
+  }
+}

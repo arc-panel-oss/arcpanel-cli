@@ -1,0 +1,78 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      second_panel_verified:
+        description: Two-profile success metric verified on a second test panel
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && inputs.second_panel_verified
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: node scripts/verify-release.mjs
+  binaries:
+    needs: verify
+    strategy:
+      matrix:
+        runner:
+          [
+            ubuntu-latest,
+            ubuntu-24.04-arm,
+            macos-15-intel,
+            macos-15,
+            windows-latest,
+          ]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build:binaries
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.runner }}
+          path: |
+            artifacts/arc-*
+            artifacts/SHA256SUMS
+  publish:
+    needs: binaries
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build && npm run typecheck
+      - run: npm publish --provenance
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          path: release-artifacts
+      - name: Attach binaries and checksums to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'JSON.parse(require("fs").readFileSync("package.json")).version')
+          find release-artifacts -name SHA256SUMS -exec cat {} + > SHA256SUMS
+          gh release create "v$version" --verify-tag --generate-notes $(find release-artifacts -type f -name 'arc-*') SHA256SUMS

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+artifacts/
+coverage/
+*.tsbuildinfo
+
+.env*
+test/e2e/.state*
+test/e2e/panel-ca.pem

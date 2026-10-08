@@ -1,0 +1,28 @@
+tags:
+  Node.js: { resource: node, noun: node }
+  Node.js apps: { resource: node-apps, noun: node app }
+  Statistics: { resource: stats, noun: stats }
+operations:
+  getMe: { replacement: whoami }
+  search: { resource: search, action: query }
+  startUpload: { replacement: files upload }
+  uploadChunk: { replacement: files upload }
+  finishUpload: { replacement: files upload }
+  cancelUpload: { replacement: files upload }
+  listUsers: { defaultColumns: [name, role, owner, package, suspended] }
+  getUser: { defaultColumns: [name, role, owner, package, suspended] }
+  listPackages: { defaultColumns: [name] }
+  listWebDomains: { defaultColumns: [domain, ip, suspended] }
+  listDnsZones: { defaultColumns: [domain, suspended] }
+  listDnsRecords: { defaultColumns: [id, type, name, value] }
+  listMailDomains: { defaultColumns: [domain, suspended] }
+  listMailAccounts: { defaultColumns: [account, suspended] }
+  listDatabases: { defaultColumns: [name, type, suspended] }
+  listCronJobs: { defaultColumns: [id, command, suspended] }
+  listBackups: { defaultColumns: [name] }
+  listNodeVersions: { defaultColumns: [version] }
+  listNodeApps: { defaultColumns: [name] }
+  listDockerApps: { defaultColumns: [name] }
+  listUserTasks: { defaultColumns: [id, kind, status] }
+  listServices: { defaultColumns: [name, running] }
+  listFirewallRules: { defaultColumns: [id, action, protocol, port] }

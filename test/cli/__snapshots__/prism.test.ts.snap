@@ -1,0 +1,112 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`built CLI handles json output against Prism 1`] = `
+"{
+  "data": [
+    {
+      "username": "string",
+      "name": "string",
+      "email": "string",
+      "role": "admin",
+      "owner": "string",
+      "package": "string",
+      "language": "string",
+      "shell": "string",
+      "suspended": true,
+      "login_disabled": true,
+      "two_factor": true,
+      "nameservers": [
+        "string"
+      ],
+      "allowed_ips": [
+        "string"
+      ],
+      "php_cli": "string",
+      "limits": {
+        "web_domains": 0,
+        "dns_domains": 0,
+        "mail_domains": 0,
+        "mail_accounts": 0,
+        "databases": 0,
+        "cron_jobs": 0,
+        "disk_mb": 0,
+        "bandwidth_mb": 0
+      },
+      "usage": {
+        "web_domains": 0,
+        "dns_domains": 0,
+        "mail_domains": 0,
+        "mail_accounts": 0,
+        "databases": 0,
+        "cron_jobs": 0,
+        "disk_mb": 0,
+        "bandwidth_mb": 0
+      },
+      "created_at": "string"
+    }
+  ],
+  "meta": {
+    "total": 0,
+    "limit": 1,
+    "offset": 0,
+    "timezone": "string"
+  }
+}
+"
+`;
+
+exports[`built CLI handles table output against Prism 1`] = `
+"name    role   owner   package  suspended
+string  admin  string  string   true
+"
+`;
+
+exports[`built CLI handles text output against Prism 1`] = `
+"string	admin	string	string	true
+"
+`;
+
+exports[`built CLI handles yaml output against Prism 1`] = `
+"data:
+  - username: string
+    name: string
+    email: string
+    role: admin
+    owner: string
+    package: string
+    language: string
+    shell: string
+    suspended: true
+    login_disabled: true
+    two_factor: true
+    nameservers:
+      - string
+    allowed_ips:
+      - string
+    php_cli: string
+    limits:
+      web_domains: 0
+      dns_domains: 0
+      mail_domains: 0
+      mail_accounts: 0
+      databases: 0
+      cron_jobs: 0
+      disk_mb: 0
+      bandwidth_mb: 0
+    usage:
+      web_domains: 0
+      dns_domains: 0
+      mail_domains: 0
+      mail_accounts: 0
+      databases: 0
+      cron_jobs: 0
+      disk_mb: 0
+      bandwidth_mb: 0
+    created_at: string
+meta:
+  total: 0
+  limit: 1
+  offset: 0
+  timezone: string
+"
+`;
