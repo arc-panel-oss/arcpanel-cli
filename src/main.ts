@@ -74,17 +74,20 @@ async function output(
   flags: Record<string, any>,
   defaults?: string[],
   profileOutput?: string,
+  entry?: Pick<CommandEntry, 'defaultOutput' | 'linesField'>,
 ) {
   process.stdout.write(
     format(
       body,
       flags.output ??
+        entry?.defaultOutput ??
         profileOutput ??
         (process.stdout.isTTY ? 'table' : 'json'),
       {
         query: flags.query,
         columns: flags.columns?.split(','),
         defaultColumns: defaults,
+        lines: entry?.linesField,
       },
     ),
   );
@@ -137,14 +140,38 @@ program
     process.stdout.write(completion(shell, manifest));
   });
 const resources = new Map<string, Command>();
+const resourceCommands = new WeakSet<Command>();
+const generatedCommands = new WeakSet<Command>();
 function resource(name: string) {
   let cmd = resources.get(name);
   if (!cmd) {
     cmd = program.command(name);
     resources.set(name, cmd);
+    resourceCommands.add(cmd);
   }
   return cmd;
 }
+program
+  .command('commands')
+  .description('List the commands of arc with their operations and flags')
+  .option('--resource <name>')
+  .action(async (_options, command: Command) => {
+    const flags = command.optsWithGlobals();
+    validateFlags(flags);
+    const { listCommands, selectResource } =
+      await import('./commands/commands.js');
+    const list = selectResource(
+      listCommands(program, manifest, generatedCommands, resourceCommands),
+      flags.resource,
+    );
+    process.stdout.write(
+      format(list, flags.output ?? (process.stdout.isTTY ? 'table' : 'json'), {
+        query: flags.query,
+        columns: flags.columns?.split(','),
+        defaultColumns: ['resource', 'action', 'dryRun', 'confirmation'],
+      }),
+    );
+  });
 for (const entry of manifest) {
   if (entry.replacement) continue;
   const command = resource(entry.resource)
@@ -152,6 +179,7 @@ for (const entry of manifest) {
     .description(
       `${entry.operationId} · ${entry.method} ${entry.path}; dry-run: ${entry.dryRun ? 'yes' : 'no'}; queued: ${entry.async ? 'yes' : 'no'}`,
     );
+  generatedCommands.add(command);
   for (const arg of entry.positionals) command.argument(`<${arg.name}>`);
   for (const field of entry.flags) {
     if (field.type === 'boolean') {
@@ -246,6 +274,7 @@ for (const entry of manifest) {
           ? ['id', 'kind', 'status']
           : entry.defaultColumns,
       profile.output,
+      flags.dryRun ? undefined : entry,
     );
   });
 }

@@ -5,6 +5,18 @@ export interface FormatOptions {
   query?: string;
   columns?: string[];
   defaultColumns?: string[];
+  /** Field of `data` that holds log lines, printed one per line in table and text output. */
+  lines?: string;
+}
+// Log lines are server data: keep tabs, drop other control characters so
+// that escape sequences cannot drive the terminal.
+function printable(line: string): string {
+  let text = '';
+  for (const char of line) {
+    const code = char.charCodeAt(0);
+    if (code === 9 || (code > 31 && code !== 127)) text += char;
+  }
+  return text;
 }
 function cell(value: unknown): string {
   return value === undefined || value === null
@@ -30,6 +42,11 @@ export function format(
   if (kind === 'yaml') return stringify(value ?? null);
   if (!['table', 'text'].includes(kind))
     throw new UsageError('Output must be table, json, yaml or text');
+  if (options.lines && !options.query) {
+    const lines = value?.data?.[options.lines];
+    if (Array.isArray(lines))
+      return lines.map((line) => printable(String(line)) + '\n').join('');
+  }
   const data = options.query ? value : (value?.data ?? value);
   if (data === null || data === undefined) return '\n';
   if (!Array.isArray(data)) {

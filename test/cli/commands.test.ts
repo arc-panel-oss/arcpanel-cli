@@ -280,7 +280,13 @@ it('generates completions and version information without a profile', async () =
     expect(result.out).toContain('users');
   }
   const version = await run(['--version']);
-  expect(version.out).toMatch(/0\.1\.0.*SDK.*0\.1\.0.*f3fbf3e/);
+  const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+  const generated = JSON.parse(
+    await readFile('src/generated/version.json', 'utf8'),
+  );
+  expect(version.out).toContain(
+    `${pkg.version} (SDK ${generated.sdkVersion}; document ${generated.document})`,
+  );
 });
 it('uploads folders with relative paths, resumes chunks and keeps every request correlated', async () => {
   const folder = join(dir, 'upload-folder');
@@ -431,4 +437,49 @@ it('waits for a remote backup and downloads its binary response', async () => {
   ]);
   expect(result.code, result.err).toBe(0);
   expect(await readFile(path, 'utf8')).toBe('remote-bytes');
+});
+it('prints web domain log lines as text by default and JSON on request (E37)', async () => {
+  handler = (_req, res) =>
+    res.end(
+      JSON.stringify({
+        data: { lines: ['[error] one', '[error] two'] },
+        meta: { type: 'error', lines: 50 },
+      }),
+    );
+  const before = requests.length;
+  const text = await run([
+    'web-domains',
+    'get-logs',
+    'alice',
+    'example.com',
+    '--lines',
+    '50',
+  ]);
+  expect(text.code, text.err).toBe(0);
+  expect(text.out).toBe('[error] one\n[error] two\n');
+  expect(requests[before].url).toBe(
+    '/api/v2/users/alice/web-domains/example.com/logs?lines=50',
+  );
+  const json = await run([
+    'web-domains',
+    'get-logs',
+    'alice',
+    'example.com',
+    '--type',
+    'access',
+    '--output',
+    'json',
+  ]);
+  expect(json.code, json.err).toBe(0);
+  expect(JSON.parse(json.out).meta.type).toBe('error');
+  expect(requests.at(-1)!.url).toContain('type=access');
+  const wrong = await run([
+    'web-domains',
+    'get-logs',
+    'alice',
+    'example.com',
+    '--type',
+    'debug',
+  ]);
+  expect(wrong.code).toBe(2);
 });

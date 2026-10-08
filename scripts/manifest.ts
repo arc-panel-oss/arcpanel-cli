@@ -13,6 +13,10 @@ export interface CommandEntry extends CommandInput {
   confirmation: boolean;
   defaultColumns: string[];
   availableColumns: string[];
+  /** Output format when neither --output nor the profile names one (log commands: text). */
+  defaultOutput?: string;
+  /** Field of `data` with log lines, printed one per line in table and text output. */
+  linesField?: string;
 }
 interface Operation {
   tag: string;

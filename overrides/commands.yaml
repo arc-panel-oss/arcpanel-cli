@@ -13,6 +13,7 @@ operations:
   getUser: { defaultColumns: [name, role, owner, package, suspended] }
   listPackages: { defaultColumns: [name] }
   listWebDomains: { defaultColumns: [domain, ip, suspended] }
+  getWebDomainLogs: { defaultOutput: text, linesField: lines }
   listDnsZones: { defaultColumns: [domain, suspended] }
   listDnsRecords: { defaultColumns: [id, type, name, value] }
   listMailDomains: { defaultColumns: [domain, suspended] }

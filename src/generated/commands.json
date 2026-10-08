@@ -1812,7 +1812,7 @@
       "matchAll",
       "replaceAll",
       "at",
-      "__@iterator@387"
+      "__@iterator@2204"
     ],
     "bodyFields": [],
     "bodyRequired": false
@@ -12385,6 +12385,45 @@
       }
     ],
     "bodyRequired": false
+  },
+  {
+    "operationId": "getWebDomainLogs",
+    "resource": "web-domains",
+    "action": "get-logs",
+    "method": "GET",
+    "path": "/users/{user}/web-domains/{domain}/logs",
+    "namespace": "webDomains",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "domain", "flag": "domain", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "type",
+        "flag": "type",
+        "type": "string",
+        "required": false,
+        "enum": ["error", "access"],
+        "target": "query"
+      },
+      {
+        "name": "lines",
+        "flag": "lines",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": [],
+    "availableColumns": ["lines"],
+    "bodyFields": [],
+    "bodyRequired": false,
+    "defaultOutput": "text",
+    "linesField": "lines"
   },
   {
     "operationId": "purgeWebDomainCache",
