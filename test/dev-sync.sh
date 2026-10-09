@@ -3,6 +3,12 @@
 set -euo pipefail
 [[ ${WSL_DISTRO_NAME:-} == arcpanel-test && $(id -u) == 0 ]] || exit 1
 src=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+# A copy of this script outside test/ of the checkout would sync its parent
+# folder (/ for a copy in /root): refuse anything but the CLI checkout
+grep -qs '"name": "@arcpanel/cli"' "$src/package.json" || {
+  echo "dev-sync: $src is not the arcpanel-cli checkout" >&2
+  exit 1
+}
 dest=/root/arcpanel-cli-e36
 [[ $(realpath -m "$dest") == /root/arcpanel-cli-e36 ]] || exit 1
 mkdir -p "$dest"
