@@ -1812,7 +1812,7 @@
       "matchAll",
       "replaceAll",
       "at",
-      "__@iterator@2204"
+      "__@iterator@2266"
     ],
     "bodyFields": [],
     "bodyRequired": false
@@ -11336,6 +11336,332 @@
     ],
     "bodyFields": [],
     "bodyRequired": false
+  },
+  {
+    "operationId": "listSecrets",
+    "resource": "secrets",
+    "action": "list",
+    "method": "GET",
+    "path": "/users/{user}/secrets",
+    "namespace": "secrets",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["name", "version", "used_by_count", "updated_at"],
+    "availableColumns": [
+      "name",
+      "description",
+      "version",
+      "fingerprint",
+      "reference",
+      "updated_at",
+      "versions",
+      "used_by",
+      "used_by_count"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "createSecret",
+    "resource": "secrets",
+    "action": "create",
+    "method": "POST",
+    "path": "/users/{user}/secrets",
+    "namespace": "secrets",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "name",
+        "flag": "name",
+        "type": "string",
+        "required": true,
+        "target": "body"
+      },
+      {
+        "name": "value",
+        "flag": "value",
+        "type": "string",
+        "required": true,
+        "target": "body"
+      },
+      {
+        "name": "description",
+        "flag": "description",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": [
+      "name",
+      "description",
+      "version",
+      "fingerprint",
+      "reference",
+      "updated_at"
+    ],
+    "availableColumns": [
+      "name",
+      "description",
+      "version",
+      "fingerprint",
+      "reference",
+      "updated_at",
+      "versions",
+      "used_by",
+      "used_by_count"
+    ],
+    "bodyFields": [
+      { "name": "name", "flag": "name", "type": "string", "required": true },
+      { "name": "value", "flag": "value", "type": "string", "required": true },
+      {
+        "name": "description",
+        "flag": "description",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "bodyRequired": true
+  },
+  {
+    "operationId": "getSecret",
+    "resource": "secrets",
+    "action": "get",
+    "method": "GET",
+    "path": "/users/{user}/secrets/{name}",
+    "namespace": "secrets",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": [
+      "name",
+      "description",
+      "version",
+      "fingerprint",
+      "reference",
+      "updated_at"
+    ],
+    "availableColumns": [
+      "name",
+      "description",
+      "version",
+      "fingerprint",
+      "reference",
+      "updated_at",
+      "versions",
+      "used_by",
+      "used_by_count"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "updateSecret",
+    "resource": "secrets",
+    "action": "update",
+    "method": "PATCH",
+    "path": "/users/{user}/secrets/{name}",
+    "namespace": "secrets",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "description",
+        "flag": "description",
+        "type": "string",
+        "required": true,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": [
+      "name",
+      "description",
+      "version",
+      "fingerprint",
+      "reference",
+      "updated_at"
+    ],
+    "availableColumns": [
+      "name",
+      "description",
+      "version",
+      "fingerprint",
+      "reference",
+      "updated_at",
+      "versions",
+      "used_by",
+      "used_by_count"
+    ],
+    "bodyFields": [
+      {
+        "name": "description",
+        "flag": "description",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "bodyRequired": true
+  },
+  {
+    "operationId": "deleteSecret",
+    "resource": "secrets",
+    "action": "delete",
+    "method": "DELETE",
+    "path": "/users/{user}/secrets/{name}",
+    "namespace": "secrets",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "force",
+        "flag": "force",
+        "type": "boolean",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": true,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "rollbackSecret",
+    "resource": "secrets",
+    "action": "rollback",
+    "method": "POST",
+    "path": "/users/{user}/secrets/{name}/rollback",
+    "namespace": "secrets",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "version",
+        "flag": "version",
+        "type": "number",
+        "required": true,
+        "target": "body"
+      },
+      {
+        "name": "restart",
+        "flag": "restart",
+        "type": "boolean",
+        "required": false,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["restarted"],
+    "availableColumns": ["secret", "apps", "restarted", "failed"],
+    "bodyFields": [
+      {
+        "name": "version",
+        "flag": "version",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "restart",
+        "flag": "restart",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "bodyRequired": true
+  },
+  {
+    "operationId": "putSecretValue",
+    "resource": "secrets",
+    "action": "put-value",
+    "method": "PUT",
+    "path": "/users/{user}/secrets/{name}/value",
+    "namespace": "secrets",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "value",
+        "flag": "value",
+        "type": "string",
+        "required": true,
+        "target": "body"
+      },
+      {
+        "name": "restart",
+        "flag": "restart",
+        "type": "boolean",
+        "required": false,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["restarted"],
+    "availableColumns": ["secret", "apps", "restarted", "failed"],
+    "bodyFields": [
+      { "name": "value", "flag": "value", "type": "string", "required": true },
+      {
+        "name": "restart",
+        "flag": "restart",
+        "type": "boolean",
+        "required": false
+      }
+    ],
+    "bodyRequired": true
   },
   {
     "operationId": "createSnapshot",

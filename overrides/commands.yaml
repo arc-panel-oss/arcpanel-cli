@@ -24,6 +24,7 @@ operations:
   listNodeVersions: { defaultColumns: [version] }
   listNodeApps: { defaultColumns: [name] }
   listDockerApps: { defaultColumns: [name] }
+  listSecrets: { defaultColumns: [name, version, used_by_count, updated_at] }
   listUserTasks: { defaultColumns: [id, kind, status] }
   listServices: { defaultColumns: [name, running] }
   listFirewallRules: { defaultColumns: [id, action, protocol, port] }

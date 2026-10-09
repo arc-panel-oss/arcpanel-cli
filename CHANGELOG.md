@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — unreleased
+
+- Add the `secrets` resource for the secret store of the panel (E38):
+  `arc secrets list|create|get|update|delete|rollback|put-value`. A table of
+  secrets shows `name`, `version`, `used_by_count` and `updated_at`; no answer
+  carries a value. Pass values with `--input-json file://…`, not on the
+  command line, so they stay out of the shell history.
+- Use SDK 0.3.0 (panel document tag `v2.0.0-alpha.1`, the first pinned to a
+  tag).
+
 ## 0.2.0 — unreleased
 
 - Add `arc commands [--resource NAME]`: every command with its operation,

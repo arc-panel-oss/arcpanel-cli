@@ -1,7 +1,7 @@
 # ArcPanel CLI
 
 `arc` (alias `arcpanel`) operates ArcPanel through REST API v2. Requires Node.js
-22+ and ArcPanel 2.0+. Version 0.2.0 is unreleased.
+22+ and ArcPanel 2.0+. Version 0.3.0 is unreleased.
 
 ## Install
 
@@ -126,10 +126,11 @@ npm run test:binary # Node.js 24, native target
 
 The CLI does not copy OpenAPI. It generates its committed manifest from the
 SDK's operation table and public TypeScript types. Until E35 is published, the
-lockfile resolves `@arcpanel/sdk` from `vendor/arcpanel-sdk-0.2.0-0b83836.tgz`,
-packed from SDK commit `0b83836`. The package declares `~0.2.0`; npm packaging
+lockfile resolves `@arcpanel/sdk` from `vendor/arcpanel-sdk-0.3.0-b95314e.tgz`,
+packed from SDK commit `b95314e`. The package declares `~0.3.0`; npm packaging
 does not include the vendor archive. Replace this local resolution with npm
-before release. SDK document: `476a45cb8f637135d0207ecf4314f46ad9f79fa0`.
+before release. SDK document: tag `v2.0.0-alpha.1` (commit
+`e795590a811207eac4e3a0fbad307677bc2d4694`).
 
 CLI tests run the bundle against Prism and an HTTP fixture server. Prism reads
 the sibling SDK's pinned document, or `ARCPANEL_TEST_OPENAPI`; it is never used
