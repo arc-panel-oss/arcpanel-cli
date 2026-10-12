@@ -74,7 +74,11 @@ const metadata: Record<string, Partial<CommandEntry>> = {};
 for (const [id, operation] of Object.entries(operations)) {
   const input = property(inputs, id)!;
   const bodySymbol = input.getProperty('body');
+  // Options of the root program, which commander takes before and after the
+  // subcommand; a field of the same name is renamed so it is not swallowed.
   const globals = new Set([
+    'version',
+    'help',
     'profile',
     'endpoint',
     'ca-bundle',
@@ -99,7 +103,9 @@ for (const [id, operation] of Object.entries(operations)) {
   );
   const query = fields(
     property(property(property(wire, id)!, 'parameters')!, 'query'),
-  ).filter((f) => f.name !== 'dry_run');
+  )
+    .filter((f) => f.name !== 'dry_run')
+    .map((f) => (globals.has(f.flag!) ? { ...f, flag: `query-${f.flag}` } : f));
   const data = property(property(results, id)!, 'data');
   const item =
     data && checker.isArrayType(data)

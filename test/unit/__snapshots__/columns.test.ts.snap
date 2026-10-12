@@ -100,6 +100,14 @@ exports[`records the list operations deliberately using schema-derived columns 1
   {
     "columns": [
       "id",
+      "created_at",
+      "size",
+    ],
+    "operationId": "listPhpIniBackups",
+  },
+  {
+    "columns": [
+      "id",
       "kind",
       "status",
       "exit_code",

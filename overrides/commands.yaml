@@ -25,6 +25,11 @@ operations:
   listNodeApps: { defaultColumns: [name] }
   listDockerApps: { defaultColumns: [name] }
   listSecrets: { defaultColumns: [name, version, used_by_count, updated_at] }
+  listPhpVersions:
+    { defaultColumns: [version, installed, default, status, eol, used_by] }
+  listPhpExtensions: { defaultColumns: [name, installed, fpm, cli, required] }
+  listPhpProfiles:
+    { defaultColumns: [name, pm, max_children, builtin, domains] }
   listUserTasks: { defaultColumns: [id, kind, status] }
   listServices: { defaultColumns: [name, running] }
   listFirewallRules: { defaultColumns: [id, action, protocol, port] }

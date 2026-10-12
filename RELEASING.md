@@ -2,7 +2,7 @@
 
 - Obtain an explicit PM/PL request to publish this release.
 - Publish E35 first, pinned to a panel release tag; replace the lockfile's local
-  SDK tarball resolution with `npm install @arcpanel/sdk@~0.3.0`.
+  SDK tarball resolution with `npm install @arcpanel/sdk@~0.4.0`.
 - Run `npm run generate`, inspect the manifest diff and commit it.
 - Run CI on Node.js 22 and 24, including types, lint, Prism and process tests.
 - Run native SEA tests on all five runner targets. Verify checksums and the
