@@ -40,6 +40,173 @@
     "bodyRequired": false
   },
   {
+    "operationId": "listAllBackups",
+    "resource": "backups",
+    "action": "list-all",
+    "method": "GET",
+    "path": "/backups",
+    "namespace": "backups",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "flag": "user",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "updated_since",
+        "flag": "updated-since",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["user", "name"],
+    "availableColumns": [
+      "name",
+      "user",
+      "type",
+      "size_mb",
+      "created_at",
+      "runtime_seconds",
+      "content"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "listAllCronJobs",
+    "resource": "cron",
+    "action": "list-all-jobs",
+    "method": "GET",
+    "path": "/cron-jobs",
+    "namespace": "cron",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "flag": "user",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "updated_since",
+        "flag": "updated-since",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["user", "id", "command", "suspended"],
+    "availableColumns": [
+      "id",
+      "user",
+      "schedule",
+      "command",
+      "suspended",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "listAllDatabases",
+    "resource": "databases",
+    "action": "list-all",
+    "method": "GET",
+    "path": "/databases",
+    "namespace": "databases",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "flag": "user",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "updated_since",
+        "flag": "updated-since",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["user", "name", "type", "suspended"],
+    "availableColumns": [
+      "name",
+      "short_name",
+      "user",
+      "db_user",
+      "type",
+      "host",
+      "charset",
+      "disk_mb",
+      "suspended",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
     "operationId": "listDockerCatalog",
     "resource": "docker-catalog",
     "action": "list",
@@ -133,6 +300,40 @@
     "bodyRequired": false
   },
   {
+    "operationId": "getMalwareSummary",
+    "resource": "malware",
+    "action": "get-summary",
+    "method": "GET",
+    "path": "/malware",
+    "namespace": "malwareScan",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": [
+      "user",
+      "findings",
+      "critical",
+      "high",
+      "medium",
+      "quarantined"
+    ],
+    "availableColumns": [
+      "user",
+      "findings",
+      "critical",
+      "high",
+      "medium",
+      "quarantined",
+      "last_scan_at",
+      "last_status"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
     "operationId": "getMe",
     "resource": "account",
     "action": "get-me",
@@ -150,7 +351,8 @@
       "role",
       "read_only",
       "panel_version",
-      "api_version"
+      "api_version",
+      "server_id"
     ],
     "availableColumns": [
       "access_key_id",
@@ -160,11 +362,87 @@
       "permissions",
       "commands",
       "panel_version",
-      "api_version"
+      "api_version",
+      "server_id",
+      "key_expires_at",
+      "key_allowed_ips"
     ],
     "bodyFields": [],
     "bodyRequired": false,
     "replacement": "whoami"
+  },
+  {
+    "operationId": "listAllNodeApps",
+    "resource": "node-apps",
+    "action": "list-all",
+    "method": "GET",
+    "path": "/node-apps",
+    "namespace": "nodejsApps",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "flag": "user",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "updated_since",
+        "flag": "updated-since",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["user", "name"],
+    "availableColumns": [
+      "domain",
+      "user",
+      "name",
+      "start",
+      "script",
+      "cwd",
+      "node_version",
+      "runtime",
+      "port",
+      "instances",
+      "max_memory_mb",
+      "template",
+      "state",
+      "status",
+      "online",
+      "reason",
+      "pid",
+      "cpu",
+      "memory_mb",
+      "restarts",
+      "uptime_seconds",
+      "url",
+      "ssl",
+      "suspended",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
   },
   {
     "operationId": "listNotifications",
@@ -319,6 +597,7 @@
       "ports",
       "node",
       "docker",
+      "app_processes",
       "php",
       "created_at"
     ],
@@ -398,6 +677,7 @@
       "ports",
       "node",
       "docker",
+      "app_processes",
       "php",
       "created_at"
     ],
@@ -449,6 +729,12 @@
         "type": "object",
         "required": false
       },
+      {
+        "name": "app_processes",
+        "flag": "app-processes",
+        "type": "object",
+        "required": false
+      },
       { "name": "php", "flag": "php", "type": "object", "required": false }
     ],
     "bodyRequired": true
@@ -496,6 +782,7 @@
       "ports",
       "node",
       "docker",
+      "app_processes",
       "php",
       "created_at"
     ],
@@ -582,6 +869,7 @@
       "ports",
       "node",
       "docker",
+      "app_processes",
       "php",
       "created_at"
     ],
@@ -630,6 +918,12 @@
       {
         "name": "docker",
         "flag": "docker",
+        "type": "object",
+        "required": false
+      },
+      {
+        "name": "app_processes",
+        "flag": "app-processes",
         "type": "object",
         "required": false
       },
@@ -713,6 +1007,7 @@
       "ports",
       "node",
       "docker",
+      "app_processes",
       "php",
       "created_at"
     ],
@@ -720,6 +1015,38 @@
       { "name": "name", "flag": "name", "type": "string", "required": true }
     ],
     "bodyRequired": true
+  },
+  {
+    "operationId": "getRequest",
+    "resource": "requests",
+    "action": "get",
+    "method": "GET",
+    "path": "/requests/{id}",
+    "namespace": "requests",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "id", "flag": "id", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": ["id", "operation", "method", "path", "state", "status"],
+    "availableColumns": [
+      "id",
+      "operation",
+      "method",
+      "path",
+      "state",
+      "status",
+      "error_code",
+      "task_id",
+      "location",
+      "started_at",
+      "finished_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
   },
   {
     "operationId": "search",
@@ -1819,7 +2146,7 @@
       "matchAll",
       "replaceAll",
       "at",
-      "__@iterator@2431"
+      "__@iterator@2717"
     ],
     "bodyFields": [],
     "bodyRequired": false
@@ -3441,6 +3768,41 @@
     "bodyRequired": false
   },
   {
+    "operationId": "getServiceLogs",
+    "resource": "server",
+    "action": "get-service-logs",
+    "method": "GET",
+    "path": "/system/services/{service}/logs",
+    "namespace": "server",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      {
+        "name": "service",
+        "flag": "service",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "flags": [
+      {
+        "name": "lines",
+        "flag": "lines",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["service"],
+    "availableColumns": ["service", "lines"],
+    "bodyFields": [],
+    "bodyRequired": false,
+    "defaultOutput": "text",
+    "linesField": "lines"
+  },
+  {
     "operationId": "restartService",
     "resource": "server",
     "action": "restart-service",
@@ -3797,6 +4159,21 @@
         "target": "body"
       },
       {
+        "name": "webmail_port",
+        "flag": "webmail-port",
+        "type": "number",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "webmail_link",
+        "flag": "webmail-link",
+        "type": "string",
+        "required": false,
+        "enum": ["port", "domain"],
+        "target": "body"
+      },
+      {
         "name": "relay",
         "flag": "relay",
         "type": "boolean",
@@ -3842,6 +4219,13 @@
         "name": "pga_alias",
         "flag": "pga-alias",
         "type": "string",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "db_admin_port",
+        "flag": "db-admin-port",
+        "type": "number",
         "required": false,
         "target": "body"
       },
@@ -4106,6 +4490,13 @@
         "target": "body"
       },
       {
+        "name": "POLICY_RESELLER_PACKAGE_SHELLS",
+        "flag": "policy-reseller-package-shells",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      },
+      {
         "name": "app_installer",
         "flag": "app-installer",
         "type": "boolean",
@@ -4216,6 +4607,19 @@
         "required": false
       },
       {
+        "name": "webmail_port",
+        "flag": "webmail-port",
+        "type": "number",
+        "required": false
+      },
+      {
+        "name": "webmail_link",
+        "flag": "webmail-link",
+        "type": "string",
+        "required": false,
+        "enum": ["port", "domain"]
+      },
+      {
         "name": "relay",
         "flag": "relay",
         "type": "boolean",
@@ -4255,6 +4659,12 @@
         "name": "pga_alias",
         "flag": "pga-alias",
         "type": "string",
+        "required": false
+      },
+      {
+        "name": "db_admin_port",
+        "flag": "db-admin-port",
+        "type": "number",
         "required": false
       },
       {
@@ -4451,6 +4861,12 @@
         "type": "string",
         "required": false,
         "enum": ["yes", "no"]
+      },
+      {
+        "name": "POLICY_RESELLER_PACKAGE_SHELLS",
+        "flag": "policy-reseller-package-shells",
+        "type": "string",
+        "required": false
       },
       {
         "name": "app_installer",
@@ -5155,8 +5571,15 @@
       }
     ],
     "confirmation": false,
-    "defaultColumns": ["id", "comment", "created_at"],
-    "availableColumns": ["id", "permissions", "comment", "created_at"],
+    "defaultColumns": ["id", "comment", "created_at", "expires_at"],
+    "availableColumns": [
+      "id",
+      "permissions",
+      "comment",
+      "created_at",
+      "allowed_ips",
+      "expires_at"
+    ],
     "bodyFields": [],
     "bodyRequired": false
   },
@@ -5188,15 +5611,32 @@
         "type": "string",
         "required": false,
         "target": "body"
+      },
+      {
+        "name": "allowed_ips",
+        "flag": "allowed-ips",
+        "type": "string",
+        "required": false,
+        "array": true,
+        "target": "body"
+      },
+      {
+        "name": "expires_at",
+        "flag": "expires-at",
+        "type": "string",
+        "required": false,
+        "target": "body"
       }
     ],
     "confirmation": false,
-    "defaultColumns": ["id", "comment", "created_at"],
+    "defaultColumns": ["id", "comment", "created_at", "expires_at"],
     "availableColumns": [
       "id",
       "permissions",
       "comment",
       "created_at",
+      "allowed_ips",
+      "expires_at",
       "secret"
     ],
     "bodyFields": [
@@ -5210,6 +5650,19 @@
       {
         "name": "comment",
         "flag": "comment",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "allowed_ips",
+        "flag": "allowed-ips",
+        "type": "string",
+        "required": false,
+        "array": true
+      },
+      {
+        "name": "expires_at",
+        "flag": "expires-at",
         "type": "string",
         "required": false
       }
@@ -5232,8 +5685,15 @@
     ],
     "flags": [],
     "confirmation": false,
-    "defaultColumns": ["id", "comment", "created_at"],
-    "availableColumns": ["id", "permissions", "comment", "created_at"],
+    "defaultColumns": ["id", "comment", "created_at", "expires_at"],
+    "availableColumns": [
+      "id",
+      "permissions",
+      "comment",
+      "created_at",
+      "allowed_ips",
+      "expires_at"
+    ],
     "bodyFields": [],
     "bodyRequired": false
   },
@@ -5257,6 +5717,814 @@
     "availableColumns": [],
     "bodyFields": [],
     "bodyRequired": false
+  },
+  {
+    "operationId": "getAppProcessPresets",
+    "resource": "app-processes",
+    "action": "get-presets",
+    "method": "GET",
+    "path": "/users/{user}/app-process-presets",
+    "namespace": "appProcesses",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "cwd",
+        "flag": "cwd",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "getAppProcessTask",
+    "resource": "app-processes",
+    "action": "get-task",
+    "method": "GET",
+    "path": "/users/{user}/app-process-task",
+    "namespace": "appProcesses",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": ["id", "name", "domain", "task", "status", "exit_code"],
+    "availableColumns": [
+      "id",
+      "domain",
+      "name",
+      "task",
+      "status",
+      "exit_code",
+      "started_at",
+      "finished_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "listAppProcesses",
+    "resource": "app-processes",
+    "action": "list",
+    "method": "GET",
+    "path": "/users/{user}/app-processes",
+    "namespace": "appProcesses",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": ["domain", "name", "kind", "state", "port", "restarts"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "createAppProcess",
+    "resource": "app-processes",
+    "action": "create",
+    "method": "POST",
+    "path": "/users/{user}/app-processes",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true,
+        "target": "body"
+      },
+      {
+        "name": "name",
+        "flag": "name",
+        "type": "string",
+        "required": true,
+        "target": "body"
+      },
+      {
+        "name": "preset",
+        "flag": "preset",
+        "type": "string",
+        "required": true,
+        "target": "body"
+      },
+      {
+        "name": "start",
+        "flag": "start",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "cwd",
+        "flag": "cwd",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "memory_mb",
+        "flag": "memory-mb",
+        "type": "number",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "cpus",
+        "flag": "cpus",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "kind",
+        "flag": "kind",
+        "type": "string",
+        "required": false,
+        "enum": ["web", "worker"],
+        "target": "body"
+      },
+      {
+        "name": "template",
+        "flag": "template",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["name", "domain", "kind", "preset", "start", "cwd"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true },
+      {
+        "name": "preset",
+        "flag": "preset",
+        "type": "string",
+        "required": true
+      },
+      { "name": "start", "flag": "start", "type": "string", "required": false },
+      { "name": "cwd", "flag": "cwd", "type": "string", "required": false },
+      {
+        "name": "memory_mb",
+        "flag": "memory-mb",
+        "type": "number",
+        "required": false
+      },
+      { "name": "cpus", "flag": "cpus", "type": "string", "required": false },
+      {
+        "name": "kind",
+        "flag": "kind",
+        "type": "string",
+        "required": false,
+        "enum": ["web", "worker"]
+      },
+      {
+        "name": "template",
+        "flag": "template",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "bodyRequired": true
+  },
+  {
+    "operationId": "getAppProcess",
+    "resource": "app-processes",
+    "action": "get",
+    "method": "GET",
+    "path": "/users/{user}/app-processes/{domain}/{name}",
+    "namespace": "appProcesses",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": ["domain", "name", "kind", "preset", "start", "cwd"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "updateAppProcess",
+    "resource": "app-processes",
+    "action": "update",
+    "method": "PATCH",
+    "path": "/users/{user}/app-processes/{domain}/{name}",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "start",
+        "flag": "start",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "cwd",
+        "flag": "cwd",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "memory_mb",
+        "flag": "memory-mb",
+        "type": "number",
+        "required": false,
+        "target": "body"
+      },
+      {
+        "name": "cpus",
+        "flag": "cpus",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["domain", "name", "kind", "preset", "start", "cwd"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [
+      { "name": "start", "flag": "start", "type": "string", "required": false },
+      { "name": "cwd", "flag": "cwd", "type": "string", "required": false },
+      {
+        "name": "memory_mb",
+        "flag": "memory-mb",
+        "type": "number",
+        "required": false
+      },
+      { "name": "cpus", "flag": "cpus", "type": "string", "required": false }
+    ],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "deleteAppProcess",
+    "resource": "app-processes",
+    "action": "delete",
+    "method": "DELETE",
+    "path": "/users/{user}/app-processes/{domain}/{name}",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": true,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "getAppProcessEnv",
+    "resource": "app-processes",
+    "action": "get-env",
+    "method": "GET",
+    "path": "/users/{user}/app-processes/{domain}/{name}/env",
+    "namespace": "appProcesses",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "reveal",
+        "flag": "reveal",
+        "type": "boolean",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["name", "set"],
+    "availableColumns": ["name", "set", "value"],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "setAppProcessEnv",
+    "resource": "app-processes",
+    "action": "set-env",
+    "method": "PUT",
+    "path": "/users/{user}/app-processes/{domain}/{name}/env",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": ["name", "set"],
+    "availableColumns": ["name", "set", "value"],
+    "bodyFields": [
+      {
+        "name": "entries",
+        "flag": "entries",
+        "type": "object",
+        "required": true,
+        "array": true
+      }
+    ],
+    "bodyRequired": true
+  },
+  {
+    "operationId": "getAppProcessLogs",
+    "resource": "app-processes",
+    "action": "get-logs",
+    "method": "GET",
+    "path": "/users/{user}/app-processes/{domain}/{name}/logs",
+    "namespace": "appProcesses",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "lines",
+        "flag": "lines",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "after",
+        "flag": "after",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "stream",
+        "flag": "stream",
+        "type": "string",
+        "required": false,
+        "enum": ["process", "task"],
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": [],
+    "availableColumns": ["lines"],
+    "bodyFields": [],
+    "bodyRequired": false,
+    "defaultOutput": "text",
+    "linesField": "lines"
+  },
+  {
+    "operationId": "reloadAppProcess",
+    "resource": "app-processes",
+    "action": "reload",
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/reload",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": ["domain", "name", "kind", "preset", "start", "cwd"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "restartAppProcess",
+    "resource": "app-processes",
+    "action": "restart",
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/restart",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": true,
+    "defaultColumns": ["domain", "name", "kind", "preset", "start", "cwd"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "startAppProcess",
+    "resource": "app-processes",
+    "action": "start",
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/start",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": ["domain", "name", "kind", "preset", "start", "cwd"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "stopAppProcess",
+    "resource": "app-processes",
+    "action": "stop",
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/stop",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": true,
+    "defaultColumns": ["domain", "name", "kind", "preset", "start", "cwd"],
+    "availableColumns": [
+      "domain",
+      "name",
+      "kind",
+      "preset",
+      "start",
+      "cwd",
+      "port",
+      "memory_mb",
+      "cpus",
+      "template",
+      "state",
+      "status",
+      "running",
+      "suspended",
+      "pid",
+      "memory_used_mb",
+      "cpu_seconds",
+      "restarts",
+      "uptime_seconds",
+      "reload",
+      "runtime_missing",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "startAppProcessTask",
+    "resource": "app-processes",
+    "action": "start-task",
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/tasks",
+    "namespace": "appProcesses",
+    "dryRun": true,
+    "async": true,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": true
+      },
+      { "name": "name", "flag": "name", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "task",
+        "flag": "task",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "composer-install",
+          "migrate",
+          "pip-install",
+          "bundle-install",
+          "custom"
+        ],
+        "target": "body"
+      },
+      {
+        "name": "command",
+        "flag": "command",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [
+      {
+        "name": "task",
+        "flag": "task",
+        "type": "string",
+        "required": true,
+        "enum": [
+          "composer-install",
+          "migrate",
+          "pip-install",
+          "bundle-install",
+          "custom"
+        ]
+      },
+      {
+        "name": "command",
+        "flag": "command",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "bodyRequired": true
   },
   {
     "operationId": "listUserAuthLogs",
@@ -5478,6 +6746,7 @@
     "defaultColumns": ["name"],
     "availableColumns": [
       "name",
+      "user",
       "type",
       "size_mb",
       "created_at",
@@ -5525,6 +6794,7 @@
     "confirmation": false,
     "defaultColumns": [
       "name",
+      "user",
       "type",
       "size_mb",
       "created_at",
@@ -5532,6 +6802,7 @@
     ],
     "availableColumns": [
       "name",
+      "user",
       "type",
       "size_mb",
       "created_at",
@@ -5722,6 +6993,7 @@
     "defaultColumns": ["id", "command", "suspended"],
     "availableColumns": [
       "id",
+      "user",
       "schedule",
       "command",
       "suspended",
@@ -5760,9 +7032,17 @@
       }
     ],
     "confirmation": false,
-    "defaultColumns": ["id", "schedule", "command", "suspended", "created_at"],
+    "defaultColumns": [
+      "id",
+      "user",
+      "schedule",
+      "command",
+      "suspended",
+      "created_at"
+    ],
     "availableColumns": [
       "id",
+      "user",
       "schedule",
       "command",
       "suspended",
@@ -5800,9 +7080,17 @@
     ],
     "flags": [],
     "confirmation": false,
-    "defaultColumns": ["id", "schedule", "command", "suspended", "created_at"],
+    "defaultColumns": [
+      "id",
+      "user",
+      "schedule",
+      "command",
+      "suspended",
+      "created_at"
+    ],
     "availableColumns": [
       "id",
+      "user",
       "schedule",
       "command",
       "suspended",
@@ -5842,9 +7130,17 @@
       }
     ],
     "confirmation": false,
-    "defaultColumns": ["id", "schedule", "command", "suspended", "created_at"],
+    "defaultColumns": [
+      "id",
+      "user",
+      "schedule",
+      "command",
+      "suspended",
+      "created_at"
+    ],
     "availableColumns": [
       "id",
+      "user",
       "schedule",
       "command",
       "suspended",
@@ -5903,9 +7199,17 @@
     ],
     "flags": [],
     "confirmation": true,
-    "defaultColumns": ["id", "schedule", "command", "suspended", "created_at"],
+    "defaultColumns": [
+      "id",
+      "user",
+      "schedule",
+      "command",
+      "suspended",
+      "created_at"
+    ],
     "availableColumns": [
       "id",
+      "user",
       "schedule",
       "command",
       "suspended",
@@ -5930,9 +7234,17 @@
     ],
     "flags": [],
     "confirmation": false,
-    "defaultColumns": ["id", "schedule", "command", "suspended", "created_at"],
+    "defaultColumns": [
+      "id",
+      "user",
+      "schedule",
+      "command",
+      "suspended",
+      "created_at"
+    ],
     "availableColumns": [
       "id",
+      "user",
       "schedule",
       "command",
       "suspended",
@@ -10556,6 +11868,347 @@
     "bodyRequired": false
   },
   {
+    "operationId": "listMalwareFindings",
+    "resource": "malware",
+    "action": "list-findings",
+    "method": "GET",
+    "path": "/users/{user}/malware/findings",
+    "namespace": "malwareScan",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["id", "domain", "path", "severity", "detected_at"],
+    "availableColumns": [
+      "id",
+      "domain",
+      "path",
+      "sha256",
+      "size",
+      "modified_at",
+      "severity",
+      "rules",
+      "descriptions",
+      "line",
+      "snippet",
+      "detected_at",
+      "scan_id"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "ignoreMalwareFinding",
+    "resource": "malware",
+    "action": "ignore-finding",
+    "method": "POST",
+    "path": "/users/{user}/malware/findings/{finding}/ignore",
+    "namespace": "malwareScan",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "finding",
+        "flag": "finding",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "flags": [],
+    "confirmation": false,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "quarantineMalwareFinding",
+    "resource": "malware",
+    "action": "quarantine-finding",
+    "method": "POST",
+    "path": "/users/{user}/malware/findings/{finding}/quarantine",
+    "namespace": "malwareScan",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      {
+        "name": "finding",
+        "flag": "finding",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "flags": [],
+    "confirmation": true,
+    "defaultColumns": ["id", "domain", "path", "sha256", "size", "mode"],
+    "availableColumns": [
+      "id",
+      "domain",
+      "path",
+      "sha256",
+      "size",
+      "mode",
+      "severity",
+      "rules",
+      "quarantined_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "listMalwareIgnores",
+    "resource": "malware",
+    "action": "list-ignores",
+    "method": "GET",
+    "path": "/users/{user}/malware/ignores",
+    "namespace": "malwareScan",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["sha256", "domain", "path", "added_at"],
+    "availableColumns": ["sha256", "domain", "path", "rules", "added_at"],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "deleteMalwareIgnore",
+    "resource": "malware",
+    "action": "delete-ignore",
+    "method": "DELETE",
+    "path": "/users/{user}/malware/ignores/{sha256}",
+    "namespace": "malwareScan",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "sha256", "flag": "sha256", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": true,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "listMalwareQuarantine",
+    "resource": "malware",
+    "action": "list-quarantine",
+    "method": "GET",
+    "path": "/users/{user}/malware/quarantine",
+    "namespace": "malwareScan",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["id", "domain", "path", "severity", "quarantined_at"],
+    "availableColumns": [
+      "id",
+      "domain",
+      "path",
+      "sha256",
+      "size",
+      "mode",
+      "severity",
+      "rules",
+      "quarantined_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "deleteMalwareQuarantine",
+    "resource": "malware",
+    "action": "delete-quarantine",
+    "method": "DELETE",
+    "path": "/users/{user}/malware/quarantine/{id}",
+    "namespace": "malwareScan",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "id", "flag": "id", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": true,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "restoreMalwareQuarantine",
+    "resource": "malware",
+    "action": "restore-quarantine",
+    "method": "POST",
+    "path": "/users/{user}/malware/quarantine/{id}/restore",
+    "namespace": "malwareScan",
+    "dryRun": true,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true },
+      { "name": "id", "flag": "id", "type": "string", "required": true }
+    ],
+    "flags": [],
+    "confirmation": true,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "listMalwareScans",
+    "resource": "malware",
+    "action": "list-scans",
+    "method": "GET",
+    "path": "/users/{user}/malware/scans",
+    "namespace": "malwareScan",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["id", "domain", "status", "findings", "started_at"],
+    "availableColumns": [
+      "id",
+      "domain",
+      "mode",
+      "trigger",
+      "status",
+      "started_at",
+      "finished_at",
+      "files",
+      "changed",
+      "skipped",
+      "errors",
+      "findings",
+      "new",
+      "new_summary",
+      "rules_version",
+      "error"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "startMalwareScan",
+    "resource": "malware",
+    "action": "start-scan",
+    "method": "POST",
+    "path": "/users/{user}/malware/scans",
+    "namespace": "malwareScan",
+    "dryRun": true,
+    "async": true,
+    "kind": "json",
+    "positionals": [
+      { "name": "user", "flag": "user", "type": "string", "required": true }
+    ],
+    "flags": [
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": false,
+        "target": "body"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": [],
+    "availableColumns": [],
+    "bodyFields": [
+      {
+        "name": "domain",
+        "flag": "domain",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "bodyRequired": false
+  },
+  {
     "operationId": "getNodeAccount",
     "resource": "node",
     "action": "get-account",
@@ -10654,6 +12307,7 @@
     "defaultColumns": ["name"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -10753,16 +12407,10 @@
       }
     ],
     "confirmation": false,
-    "defaultColumns": [
-      "name",
-      "domain",
-      "start",
-      "script",
-      "cwd",
-      "node_version"
-    ],
+    "defaultColumns": ["user", "name", "domain", "start", "script", "cwd"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -10864,16 +12512,10 @@
     ],
     "flags": [],
     "confirmation": false,
-    "defaultColumns": [
-      "domain",
-      "name",
-      "start",
-      "script",
-      "cwd",
-      "node_version"
-    ],
+    "defaultColumns": ["domain", "user", "name", "start", "script", "cwd"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -10953,16 +12595,10 @@
       }
     ],
     "confirmation": false,
-    "defaultColumns": [
-      "domain",
-      "name",
-      "start",
-      "script",
-      "cwd",
-      "node_version"
-    ],
+    "defaultColumns": ["domain", "user", "name", "start", "script", "cwd"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -11215,16 +12851,10 @@
     ],
     "flags": [],
     "confirmation": false,
-    "defaultColumns": [
-      "domain",
-      "name",
-      "start",
-      "script",
-      "cwd",
-      "node_version"
-    ],
+    "defaultColumns": ["domain", "user", "name", "start", "script", "cwd"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -11268,16 +12898,10 @@
     ],
     "flags": [],
     "confirmation": true,
-    "defaultColumns": [
-      "domain",
-      "name",
-      "start",
-      "script",
-      "cwd",
-      "node_version"
-    ],
+    "defaultColumns": ["domain", "user", "name", "start", "script", "cwd"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -11321,16 +12945,10 @@
     ],
     "flags": [],
     "confirmation": false,
-    "defaultColumns": [
-      "domain",
-      "name",
-      "start",
-      "script",
-      "cwd",
-      "node_version"
-    ],
+    "defaultColumns": ["domain", "user", "name", "start", "script", "cwd"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -11374,16 +12992,10 @@
     ],
     "flags": [],
     "confirmation": true,
-    "defaultColumns": [
-      "domain",
-      "name",
-      "start",
-      "script",
-      "cwd",
-      "node_version"
-    ],
+    "defaultColumns": ["domain", "user", "name", "start", "script", "cwd"],
     "availableColumns": [
       "domain",
+      "user",
       "name",
       "start",
       "script",
@@ -12115,6 +13727,13 @@
         "type": "boolean",
         "required": true,
         "target": "body"
+      },
+      {
+        "name": "rule",
+        "flag": "rule",
+        "type": "number",
+        "required": false,
+        "target": "body"
       }
     ],
     "confirmation": false,
@@ -12142,7 +13761,8 @@
         "flag": "public",
         "type": "boolean",
         "required": true
-      }
+      },
+      { "name": "rule", "flag": "rule", "type": "number", "required": false }
     ],
     "bodyRequired": true
   },
@@ -14086,6 +15706,72 @@
       "stats",
       "suspended"
     ],
+    "availableColumns": [
+      "domain",
+      "user",
+      "ip",
+      "aliases",
+      "document_root",
+      "custom_document_root",
+      "templates",
+      "proxy_extensions",
+      "fastcgi_cache",
+      "ssl",
+      "redirect",
+      "stats",
+      "ftp_accounts",
+      "suspended",
+      "disk_mb",
+      "bandwidth_mb",
+      "backend_port",
+      "created_at"
+    ],
+    "bodyFields": [],
+    "bodyRequired": false
+  },
+  {
+    "operationId": "listAllWebDomains",
+    "resource": "web-domains",
+    "action": "list-all",
+    "method": "GET",
+    "path": "/web-domains",
+    "namespace": "webDomains",
+    "dryRun": false,
+    "async": false,
+    "kind": "json",
+    "positionals": [],
+    "flags": [
+      {
+        "name": "user",
+        "flag": "user",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "updated_since",
+        "flag": "updated-since",
+        "type": "string",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "limit",
+        "flag": "limit",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      },
+      {
+        "name": "offset",
+        "flag": "offset",
+        "type": "number",
+        "required": false,
+        "target": "query"
+      }
+    ],
+    "confirmation": false,
+    "defaultColumns": ["user", "domain", "ip", "suspended"],
     "availableColumns": [
       "domain",
       "user",

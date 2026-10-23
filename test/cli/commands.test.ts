@@ -483,3 +483,43 @@ it('prints web domain log lines as text by default and JSON on request (E37)', a
   ]);
   expect(wrong.code).toBe(2);
 });
+it('prints service and app process log lines as text by default (E43, E42)', async () => {
+  handler = (_req, res) =>
+    res.end(
+      JSON.stringify({ data: { service: 'nginx', lines: ['one', 'two'] } }),
+    );
+  const before = requests.length;
+  const service = await run([
+    'server',
+    'get-service-logs',
+    'nginx',
+    '--lines',
+    '2',
+  ]);
+  expect(service.code, service.err).toBe(0);
+  expect(service.out).toBe('one\ntwo\n');
+  expect(requests[before].url).toBe(
+    '/api/v2/system/services/nginx/logs?lines=2',
+  );
+  handler = (_req, res) =>
+    res.end(
+      JSON.stringify({
+        data: { lines: ['started'] },
+        meta: { stream: 'task', next: null },
+      }),
+    );
+  const app = await run([
+    'app-processes',
+    'get-logs',
+    'alice',
+    'example.com',
+    'worker',
+    '--stream',
+    'task',
+  ]);
+  expect(app.code, app.err).toBe(0);
+  expect(app.out).toBe('started\n');
+  expect(requests.at(-1)!.url).toBe(
+    '/api/v2/users/alice/app-processes/example.com/worker/logs?stream=task',
+  );
+});

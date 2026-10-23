@@ -44,9 +44,11 @@ export function kebab(value: string): string {
 function singular(value: string) {
   return value.endsWith('ies')
     ? value.slice(0, -3) + 'y'
-    : value.endsWith('s') && !value.endsWith('ss')
-      ? value.slice(0, -1)
-      : value;
+    : value.endsWith('sses')
+      ? value.slice(0, -2)
+      : value.endsWith('s') && !value.endsWith('ss')
+        ? value.slice(0, -1)
+        : value;
 }
 export function deriveName(
   id: string,

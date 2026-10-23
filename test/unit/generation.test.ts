@@ -62,3 +62,17 @@ it('gives no command a flag that the root program already takes', async () => {
     ),
   ).toEqual([]);
 });
+it('drops a plural noun ending in -sses from the action (E42 app processes)', () => {
+  expect(deriveName('listAppProcesses', 'App processes')).toEqual({
+    resource: 'app-processes',
+    action: 'list',
+  });
+  expect(deriveName('createAppProcess', 'App processes')).toEqual({
+    resource: 'app-processes',
+    action: 'create',
+  });
+  expect(deriveName('getAppProcessLogs', 'App processes')).toEqual({
+    resource: 'app-processes',
+    action: 'get-logs',
+  });
+});

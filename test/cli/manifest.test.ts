@@ -169,3 +169,68 @@ it('shows the commands command in the help', async () => {
   const result = await run(['--help']);
   expect(result.out).toMatch(/^\s+commands\b/m);
 });
+
+it('lists the commands of panel 2.2: app processes, malware scan and Fleet (E42, E25, E43)', async () => {
+  const commands = await listed();
+  const names = commands.map((c) => `${c.resource} ${c.action}`);
+  expect(names).toEqual(
+    expect.arrayContaining([
+      'app-processes list',
+      'app-processes create',
+      'app-processes get',
+      'app-processes update',
+      'app-processes delete',
+      'app-processes get-env',
+      'app-processes set-env',
+      'app-processes get-logs',
+      'app-processes reload',
+      'app-processes restart',
+      'app-processes start',
+      'app-processes stop',
+      'app-processes start-task',
+      'app-processes get-task',
+      'app-processes get-presets',
+      'malware get-summary',
+      'malware list-findings',
+      'malware ignore-finding',
+      'malware quarantine-finding',
+      'malware list-ignores',
+      'malware delete-ignore',
+      'malware list-quarantine',
+      'malware delete-quarantine',
+      'malware restore-quarantine',
+      'malware list-scans',
+      'malware start-scan',
+      'requests get',
+      'server get-service-logs',
+      'web-domains list-all',
+      'databases list-all',
+      'cron list-all-jobs',
+      'node-apps list-all',
+      'backups list-all',
+    ]),
+  );
+  const find = (resource: string, action: string) =>
+    commands.find((c) => c.resource === resource && c.action === action)!;
+  expect(find('app-processes', 'get-logs')).toMatchObject({
+    operationId: 'getAppProcessLogs',
+    positionals: ['user', 'domain', 'name'],
+  });
+  expect(find('web-domains', 'list-all').flags.map((f) => f.name)).toEqual(
+    expect.arrayContaining(['user', 'updated-since', 'limit', 'offset']),
+  );
+  for (const [resource, action] of [
+    ['app-processes', 'delete'],
+    ['app-processes', 'stop'],
+    ['malware', 'quarantine-finding'],
+    ['malware', 'restore-quarantine'],
+  ])
+    expect(find(resource!, action!), `${resource} ${action}`).toMatchObject({
+      confirmation: true,
+      dryRun: true,
+    });
+  expect(find('requests', 'get')).toMatchObject({
+    path: '/requests/{id}',
+    positionals: ['id'],
+  });
+});

@@ -2,6 +2,7 @@ tags:
   Node.js: { resource: node, noun: node }
   Node.js apps: { resource: node-apps, noun: node app }
   Statistics: { resource: stats, noun: stats }
+  Malware scan: { resource: malware, noun: malware }
 operations:
   getMe: { replacement: whoami }
   search: { resource: search, action: query }
@@ -13,23 +14,41 @@ operations:
   getUser: { defaultColumns: [name, role, owner, package, suspended] }
   listPackages: { defaultColumns: [name] }
   listWebDomains: { defaultColumns: [domain, ip, suspended] }
+  listAllWebDomains: { defaultColumns: [user, domain, ip, suspended] }
   getWebDomainLogs: { defaultOutput: text, linesField: lines }
   listDnsZones: { defaultColumns: [domain, suspended] }
   listDnsRecords: { defaultColumns: [id, type, name, value] }
   listMailDomains: { defaultColumns: [domain, suspended] }
   listMailAccounts: { defaultColumns: [account, suspended] }
   listDatabases: { defaultColumns: [name, type, suspended] }
+  listAllDatabases: { defaultColumns: [user, name, type, suspended] }
   listCronJobs: { defaultColumns: [id, command, suspended] }
+  listAllCronJobs: { defaultColumns: [user, id, command, suspended] }
   listBackups: { defaultColumns: [name] }
+  listAllBackups: { defaultColumns: [user, name] }
   listNodeVersions: { defaultColumns: [version] }
   listNodeApps: { defaultColumns: [name] }
+  listAllNodeApps: { defaultColumns: [user, name] }
   listDockerApps: { defaultColumns: [name] }
+  listAppProcesses:
+    { defaultColumns: [domain, name, kind, state, port, restarts] }
+  getAppProcessLogs: { defaultOutput: text, linesField: lines }
   listSecrets: { defaultColumns: [name, version, used_by_count, updated_at] }
   listPhpVersions:
     { defaultColumns: [version, installed, default, status, eol, used_by] }
   listPhpExtensions: { defaultColumns: [name, installed, fpm, cli, required] }
   listPhpProfiles:
     { defaultColumns: [name, pm, max_children, builtin, domains] }
+  listMalwareScans:
+    { defaultColumns: [id, domain, status, findings, started_at] }
+  listMalwareFindings:
+    { defaultColumns: [id, domain, path, severity, detected_at] }
+  # Moves a file out of the site, which can break it: ask first.
+  quarantineMalwareFinding: { confirmation: true }
+  listMalwareIgnores: { defaultColumns: [sha256, domain, path, added_at] }
+  listMalwareQuarantine:
+    { defaultColumns: [id, domain, path, severity, quarantined_at] }
   listUserTasks: { defaultColumns: [id, kind, status] }
   listServices: { defaultColumns: [name, running] }
+  getServiceLogs: { defaultOutput: text, linesField: lines }
   listFirewallRules: { defaultColumns: [id, action, protocol, port] }

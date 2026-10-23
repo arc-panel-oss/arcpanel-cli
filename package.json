@@ -1,6 +1,6 @@
 {
   "name": "@arcpanel/cli",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "The arc command line tool for ArcPanel REST API v2",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "test:binary": "vitest run test/binary"
   },
   "dependencies": {
-    "@arcpanel/sdk": "~0.4.0",
+    "@arcpanel/sdk": "~0.6.1",
     "commander": "^14.0.0",
     "jmespath": "^0.16.0",
     "yaml": "^2.8.1"

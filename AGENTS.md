@@ -10,7 +10,7 @@ committing. Commit the generated manifest; never edit it by hand. Configuration
 and credentials in tests must be temporary and synthetic. Never open `.env*` or
 credential files belonging to a user.
 
-The lockfile resolves SDK 0.4.0 to an immutable local tarball in `vendor/`
-until E35 is published. The package dependency remains `~0.4.0`. Replace this
+The lockfile resolves SDK 0.6.1 to an immutable local tarball in `vendor/`
+until E35 is published. The package dependency remains `~0.6.1`. Replace this
 lockfile resolution with the registry package and verify SDK document provenance
 before releasing. Never modify the SDK checkout from this repository.

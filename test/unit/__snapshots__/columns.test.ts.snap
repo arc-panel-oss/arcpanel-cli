@@ -132,6 +132,7 @@ exports[`records the list operations deliberately using schema-derived columns 1
       "id",
       "comment",
       "created_at",
+      "expires_at",
     ],
     "operationId": "listAccessKeys",
   },

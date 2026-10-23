@@ -18,7 +18,13 @@ it('builds a native SEA executable that runs without external node_modules', asy
     encoding: 'utf8',
     cwd: process.env.TEMP ?? '/tmp',
   });
-  expect(output).toMatch(/0\.1\.0.*SDK.*0\.1\.0/);
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  const generated = JSON.parse(
+    readFileSync('src/generated/version.json', 'utf8'),
+  );
+  expect(output).toContain(
+    `${pkg.version} (SDK ${generated.sdkVersion}; document ${generated.document})`,
+  );
   const checksum = createHash('sha256')
     .update(readFileSync(binary))
     .digest('hex');
