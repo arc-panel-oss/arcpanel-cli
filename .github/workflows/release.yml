@@ -62,9 +62,14 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      - run: npm install --global npm@11
       - run: npm ci
       - run: npm run build && npm run typecheck
-      - run: npm publish --provenance
+      # Use the environment token for the first publish, then remove it once
+      # the npm package is configured to trust this workflow through OIDC.
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - uses: actions/download-artifact@v4
         with:
           pattern: release-*
