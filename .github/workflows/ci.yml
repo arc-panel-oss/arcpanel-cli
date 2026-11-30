@@ -25,6 +25,8 @@ jobs:
           repository: arc-panel-oss/arcpanel-sdk
           ref: develop
           path: sdk-checkout
+          sparse-checkout: /openapi/openapi.json
+          sparse-checkout-cone-mode: false
       - run: npm test
         env:
           ARCPANEL_TEST_OPENAPI: sdk-checkout/openapi/openapi.json
